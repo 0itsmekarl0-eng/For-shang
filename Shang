@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Shang 💖</title>
+<style>
+    body {
+        margin: 0;
+        padding: 0;
+        font-family: 'Comic Sans MS', cursive;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        min-height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        color: white;
+        text-align: center;
+    }
+
+    #page1, #page2, #page3 {
+        display: none;
+        padding: 30px;
+    }
+
+    #page1.show, #page2.show, #page3.show {
+        display: block;
+    }
+
+    h1 {
+        font-size: 3em;
+        margin-bottom: 30px;
+    }
+
+    button {
+        background: #ff4d6d;
+        border: none;
+        border-radius: 25px;
+        padding: 15px 30px;
+        margin: 10px;
+        font-size: 1.2em;
+        color: white;
+        cursor: pointer;
+        font-family: inherit;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.3);
+        -webkit-tap-highlight-color: transparent;
+    }
+
+    button:active {
+        transform: scale(0.95);
+    }
+
+    .no-btn {
+        position: fixed;
+        font-size: 0.8em;
+        left: 50%;
+        top: 70%;
+    }
+
+    .message {
+        font-size: 1.3em;
+        line-height: 2;
+    }
+
+    .heart {
+        position: fixed;
+        bottom: -50px;
+        font-size: 40px;
+        pointer-events: none;
+        animation: floatup 5s linear;
+    }
+
+    @keyframes floatup {
+        to {
+            bottom: 110vh;
+            opacity: 0;
+        }
+    }
+</style>
+</head>
+<body>
+
+<div id="page1" class="show">
+    <h1>For Shang 💖</h1>
+    <button id="btn1">Tap 💌</button>
+</div>
+
+<div id="page2">
+    <h1>Will you be my Valentine? 💘</h1>
+    <div>
+        <button class="yesbtn">Yes 💖</button>
+        <button class="yesbtn">YESSSS 😍</button>
+        <button class="yesbtn">Oo 🥰</button>
+        <button class="yesbtn">Opo 😇</button><br>
+        <button class="yesbtn">Yes po 😌</button>
+        <button class="yesbtn">Sige na nga 😆</button>
+        <button class="yesbtn">Oo naman 😤💗</button><br>
+        <button class="yesbtn">Yes pls 😭💘</button>
+        <button class="yesbtn">Oo uy 🥺</button>
+        <button class="yesbtn">YES NA YES 🤍</button>
+    </div>
+    <button class="no-btn" id="nobtn">no</button>
+</div>
+
+<div id="page3">
+    <h1>💝 Happy Valentine's 💝</h1>
+    <div class="message">
+        <p>
+            Thank you for being here,<br>
+            Just a big thank you for coming into my life<br>
+            (thanks tiktok 😂),<br><br>
+            dont want this to be emotional message HAHAHAHA<br><br>
+            lab lab always 💕
+        </p>
+        <p>— For Shang 💖</p>
+    </div>
+</div>
+
+<script>
+window.addEventListener('load', function() {
+    
+    // Button 1 - Go to page 2
+    document.getElementById('btn1').addEventListener('click', function() {
+        document.getElementById('page1').className = '';
+        document.getElementById('page2').className = 'show';
+    });
+
+    // Yes buttons - Go to page 3
+    var yesBtns = document.getElementsByClassName('yesbtn');
+    for (var i = 0; i < yesBtns.length; i++) {
+        yesBtns[i].addEventListener('click', function() {
+            document.getElementById('page2').className = '';
+            document.getElementById('page3').className = 'show';
+            startHearts();
+        });
+    }
+
+    // No button - runs away
+    var noBtn = document.getElementById('nobtn');
+    
+    function moveNo(e) {
+        e.preventDefault();
+        var x = Math.random() * (window.innerWidth - 80);
+        var y = Math.random() * (window.innerHeight - 50);
+        noBtn.style.left = x + 'px';
+        noBtn.style.top = y + 'px';
+    }
+    
+    noBtn.addEventListener('mouseenter', moveNo);
+    noBtn.addEventListener('touchstart', moveNo);
+    noBtn.addEventListener('click', moveNo);
+
+    // Hearts
+    function startHearts() {
+        for (var i = 0; i < 30; i++) {
+            setTimeout(function() {
+                var h = document.createElement('div');
+                h.className = 'heart';
+                h.textContent = '💖';
+                h.style.left = Math.random() * 100 + '%';
+                document.body.appendChild(h);
+                setTimeout(function() {
+                    if (h.parentNode) {
+                        h.parentNode.removeChild(h);
+                    }
+                }, 5000);
+            }, i * 200);
+        }
+    }
+    
+});
+</script>
+
+</body>
+</html>
